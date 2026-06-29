@@ -1,0 +1,25 @@
+preprocess:
+  grayscale: true
+  clahe_clip_limit: 2.0
+  clahe_tile_grid_size: [8, 8]
+  gaussian_blur: 3
+
+detection:
+  threshold_method: adaptive
+  min_area: 20
+  max_area: 20000
+  min_aspect_ratio: 1.8
+  morph_open_kernel: 2
+  morph_close_kernel: 3
+
+classification_rules:
+  alpha_like:
+    max_length_px: 160
+    min_thickness_proxy: 8
+  muon_like:
+    min_length_px: 180
+    min_straightness: 0.75
+    max_thickness_proxy: 12
+  beta_like:
+    min_length_px: 60
+    max_straightness: 0.75
